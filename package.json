@@ -1,0 +1,13 @@
+{
+  "name": "a1-buller-auto-collision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A1 Buller Auto Collision website — static pages + zero-dependency Node server.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server/server.mjs",
+    "dev": "node build.mjs && node server/server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

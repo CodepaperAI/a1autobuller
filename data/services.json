@@ -1,0 +1,178 @@
+{
+ "auto-body-repair": {
+  "title": "Auto Body Repair in Burnaby, BC | A1 Buller Auto Collision",
+  "desc": "Auto Body Repair at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Collision & Structural",
+  "intro": "From parking-lot dings to major collision damage, A1 Buller Auto restores Burnaby vehicles to pre-accident condition with precision panel work and a lifetime workmanship warranty.",
+  "why": [
+   "Dent, scratch & panel repair",
+   "Insurance claim assistance",
+   "Lifetime workmanship warranty"
+  ],
+  "turn": "1–4 days",
+  "faqs": [
+   {
+    "q": "Can dents and damaged panels always be repaired?",
+    "a": "Many dents and panels can be repaired, but replacement may be safer or more economical when metal is stretched, torn, heavily creased, or structurally compromised. An in-person inspection determines the correct approach."
+   },
+   {
+    "q": "Do you provide an estimate before auto body work starts?",
+    "a": "Yes. The visible damage is documented first, then the shop explains the repair plan and estimate. Additional hidden damage may only become apparent after disassembly."
+   }
+  ]
+ },
+ "icbc-collision-repair": {
+  "title": "ICBC Collision Repair in Burnaby, BC | A1 Buller Auto",
+  "desc": "ICBC Collision Repair at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Collision & Structural",
+  "intro": "Drivers from Burnaby can bring their ICBC collision claim to our Burnaby repair facility. Our team documents the damage, explains the repair plan, and helps keep the claim and repair process moving clearly.",
+  "why": [
+   "ICBC Repair Network facility",
+   "Direct claim support",
+   "Documented repair process"
+  ],
+  "turn": "Confirmed after inspection",
+  "faqs": [
+   {
+    "q": "What should I bring for an ICBC collision repair assessment?",
+    "a": "Bring your claim number, vehicle registration details, and any photos or information about the incident. The shop can then inspect the damage and explain the repair process."
+   },
+   {
+    "q": "Can I choose the repair shop for my ICBC claim?",
+    "a": "Drivers can generally choose an eligible repair facility. Confirm the current claim requirements with ICBC and provide the shop with your claim information before repairs begin."
+   }
+  ]
+ },
+ "tesla-aluminum-repair": {
+  "title": "Tesla & Aluminum Repair in Burnaby, BC | A1 Buller Auto",
+  "desc": "Tesla & Aluminum Repair at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Collision & Structural",
+  "intro": "Aluminum-bodied and electric vehicles demand isolated repair environments and OEM-specific tooling. Our Burnaby customers rely on A1 Buller Auto for structural aluminum work that meets factory specifications the first time.",
+  "why": [
+   "OEM-approved aluminum welding & riveting",
+   "Dedicated clean aluminum repair bay",
+   "EV high-voltage safe handling"
+  ],
+  "turn": "2–5 days",
+  "faqs": [
+   {
+    "q": "Why does aluminum vehicle repair need dedicated equipment?",
+    "a": "Aluminum reacts differently from steel and can be contaminated by steel dust. Dedicated tools and a separated work area help technicians follow the correct joining, measuring, and corrosion-protection procedures."
+   },
+   {
+    "q": "Can you inspect an EV safely after a collision?",
+    "a": "Yes. Collision inspection for an electric vehicle includes checking structural damage around high-voltage components and following model-specific safety procedures before repair work begins."
+   }
+  ]
+ },
+ "frame-racking": {
+  "title": "Frame Straightening in Burnaby, BC | A1 Buller Auto",
+  "desc": "Frame Racking & Straightening at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Collision & Structural",
+  "intro": "A bent frame compromises safety long after the visible damage is fixed. Drivers across Burnaby bring their vehicles to A1 Buller Auto for computerized frame racking that restores factory dimensions to the millimeter.",
+  "why": [
+   "Computerized laser measuring system",
+   "Full unibody & full-frame pulling",
+   "Pre- and post-repair measurement reports"
+  ],
+  "turn": "3–6 days",
+  "faqs": [
+   {
+    "q": "How do you know whether a vehicle frame is straight?",
+    "a": "Computerized measuring compares structural reference points with the vehicle manufacturer's dimensions. The measurements guide correction and provide a post-repair check against specification."
+   },
+   {
+    "q": "What are common signs of structural collision damage?",
+    "a": "Uneven panel gaps, doors that bind, an off-centre steering wheel, pulling, and unusual tire wear can indicate structural movement. Measuring is required to confirm it."
+   }
+  ]
+ },
+ "wheel-alignment": {
+  "title": "Wheel Alignment in Burnaby, BC | A1 Buller Auto Collision",
+  "desc": "Wheel Alignment at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Mechanical",
+  "intro": "Uneven tire wear and a pulling steering wheel cost Burnaby drivers real money. Our laser four-wheel alignment brings camber, caster, and toe back to manufacturer spec.",
+  "why": [
+   "Laser 4-wheel alignment",
+   "Camber, caster & toe correction",
+   "Printed alignment report"
+  ],
+  "turn": "1–2 hours",
+  "faqs": [
+   {
+    "q": "What are the signs that a wheel alignment is needed?",
+    "a": "Common signs include pulling to one side, an off-centre steering wheel, uneven tire wear, or a recent impact with a pothole or curb."
+   },
+   {
+    "q": "Should alignment be checked after collision repair?",
+    "a": "It is often appropriate when a collision affects wheels, suspension, steering, or structural mounting points. The inspection determines whether alignment measurements are needed."
+   }
+  ]
+ },
+ "brake-repair": {
+  "title": "Brake Repair in Burnaby, BC | A1 Buller Auto Collision",
+  "desc": "Brake Repair at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Mechanical",
+  "intro": "Braking is not the place to cut corners. A1 Buller Auto services brakes for Burnaby drivers with OEM-grade pads, rotors, and a full safety inspection on every job.",
+  "why": [
+   "Pad & rotor replacement",
+   "Brake fluid flush",
+   "ABS diagnostics"
+  ],
+  "turn": "2–4 hours",
+  "faqs": [
+   {
+    "q": "What brake symptoms need prompt inspection?",
+    "a": "Grinding, squealing, vibration, a soft pedal, increased stopping distance, pulling, or a brake warning light should be inspected promptly."
+   },
+   {
+    "q": "Does every brake service require new rotors?",
+    "a": "No. Rotor condition, thickness, runout, heat damage, and manufacturer specifications determine whether rotors can remain in service or need replacement."
+   }
+  ]
+ },
+ "tire-services": {
+  "title": "Tire Services in Burnaby, BC | A1 Buller Auto Collision",
+  "desc": "Tire Services at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Mechanical",
+  "intro": "From a single flat repair to a full set with road-force balancing, Burnaby drivers keep rolling with A1 Buller Auto's tire department.",
+  "why": [
+   "New tire sales & fitting",
+   "Road-force balancing",
+   "Flat repair & rotation"
+  ],
+  "turn": "30–90 minutes",
+  "faqs": [
+   {
+    "q": "Can every punctured tire be repaired?",
+    "a": "No. Repairability depends on puncture location and size, remaining tread, internal damage, and whether the tire was driven while flat. Sidewall damage generally cannot be safely repaired."
+   },
+   {
+    "q": "Why does a vehicle still vibrate after basic balancing?",
+    "a": "Vibration can come from tire variation, wheel damage, mounting issues, suspension wear, or alignment. Road-force measurement can help identify problems that ordinary balancing may miss."
+   }
+  ]
+ },
+ "ac-repair": {
+  "title": "A/C Repair & Recharge in Burnaby, BC | A1 Buller Auto",
+  "desc": "A/C Repair & Recharge at our Burnaby, BC auto repair facility. Clear estimates, documented repairs, and direct help from A1 Buller Auto Collision.",
+  "cat": "Mechanical",
+  "intro": "When the cabin won't cool, our technicians diagnose the whole system rather than just topping off refrigerant. Burnaby customers get a lasting A/C fix, not a temporary one.",
+  "why": [
+   "Full A/C diagnostics",
+   "Leak detection & repair",
+   "Refrigerant recharge"
+  ],
+  "turn": "1–3 hours",
+  "faqs": [
+   {
+    "q": "Why is my vehicle air conditioner blowing warm air?",
+    "a": "Possible causes include low refrigerant from a leak, compressor or electrical faults, a blocked component, or an airflow problem. Testing identifies the cause before recharge or repair."
+   },
+   {
+    "q": "Is an A/C recharge enough to fix the problem?",
+    "a": "Not when refrigerant has escaped through a leak or another component has failed. A proper diagnosis helps prevent a temporary refill from becoming a repeat visit."
+   }
+  ]
+ }
+}
