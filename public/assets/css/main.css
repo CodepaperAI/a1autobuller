@@ -766,3 +766,67 @@ h1,h2{font-weight:700}h1{font-size:clamp(2.5rem,4.9vw,4.3rem)}h2{font-size:clamp
 .contact__info .map iframe{height:100%}
 }
 @media(min-width:901px){.info-list li{justify-content:flex-start;text-align:left}.info-list li>div{display:block;text-align:left}}
+
+/* ===== Mobile polish ===== */
+html{overflow-x:clip}
+@media(max-width:900px){
+  .js [data-reveal="left"],.js [data-reveal="right"]{transform:translateY(26px)}
+  .js [data-reveal].is-in{transform:none}
+}
+@media(max-width:900px){
+  .footer__contact a,.footer__links a{display:inline-flex;align-items:center;min-height:44px}
+  .footer__links{gap:0}
+  .footer__contact ul{gap:4px}
+  .footer__contact li{align-items:center}
+  .footer__contact .i{margin-top:0}
+}
+@media(max-width:900px){
+  input,select,textarea{font-size:16px}
+  .post__go,.faq a,.contact a{display:inline-block;padding-block:10px}
+}
+/* Let grid columns shrink below their content's min-width on narrow phones */
+.detail__grid>*,.land__grid>*,.article>*,.contact__grid>*,.about__grid>*,.why__grid>*,.rv>*,.faq-sec__grid>*,.icbc__grid>*,.page-hero__inner>*,.split>*,.trio>*{min-width:0}
+.prose,.detail__main,.land__main{overflow-wrap:anywhere}
+@media(max-width:480px){
+  .glance,.related{padding:20px 18px}
+  .glance .btn,.land__form .btn{white-space:normal;min-height:52px;height:auto;padding-block:8px;text-align:left;max-width:100%;box-sizing:border-box}
+  .glance dl div{flex-wrap:wrap;gap:4px 14px}
+}
+@media(max-width:900px){
+  .mech-card__foot a{min-height:44px;align-items:center}
+  .crumbs a,.breadcrumb a,nav[aria-label="Breadcrumb"] a{display:inline-flex;align-items:center;min-height:44px}
+  .contact a.btn,.contact__grid a.btn,.faq-sec a,.contact a[href^="tel"],.contact a[href^="mailto"],.form__note a{display:inline-flex;align-items:center;min-height:44px}
+  .faq-sec a[href^="tel"],.faq-sec a[href^="mailto"],.faq-sec a[href*="maps"]{display:flex;align-items:center;min-height:44px}
+}
+@media(max-width:900px){
+  .info-list li a,.info-list li p a,.faq-sec li a,.faq-sec ul a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:900px){main li>div>a{display:inline-flex;align-items:center;min-height:44px}}
+.crumbs ol{align-items:center}
+.crumbs li{display:inline-flex;align-items:center;min-height:44px}
+.crumbs li+li::before{display:inline-block;line-height:1}
+.crumbs{margin-bottom:12px}
+@media(max-width:900px){
+.info-list li{justify-content:flex-start;align-items:flex-start;gap:16px;text-align:left}
+.info-list li>.i{flex:none;width:28px;height:28px;margin-top:4px}
+.info-list li>div{display:block;flex:1;min-width:0;text-align:left}
+.info-list a:not(:first-child){margin:6px 0 0}
+}
+body{overflow-x:visible}
+.faq-sec__intro{position:sticky;top:calc(var(--head-h) + 28px);align-self:start}
+@media(min-width:901px){
+.faq-page{max-width:none}
+.faq-group{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+.faq-group>h2{position:sticky;top:calc(var(--head-h) + 28px);margin:0}
+}
+.footer__areas{margin-top:clamp(28px,3vw,40px);padding-top:26px;border-top:1px solid var(--line)}
+.footer__areas .footer__title{margin-bottom:14px}
+.footer__areas-list{display:flex;flex-wrap:wrap;gap:8px 22px}
+.footer__areas-list a{color:var(--silver);font-size:1rem;transition:color .2s}
+.footer__areas-list a:hover{color:#fff}
+.chips a{display:inline-flex;align-items:center;gap:8px;color:inherit}
+.chips li:has(a):hover{border-color:var(--accent-t);color:#fff}
+@media(max-width:900px){.footer__areas-list a{display:inline-flex;align-items:center;min-height:44px}}
+.section--light .chips li{color:#2a2f38;border-color:rgba(15,20,30,.22);background:#fff}
+.section--light .chips .i{color:#003ec3}
+.section--light .chips li:has(a):hover{color:#003ec3;border-color:#003ec3}

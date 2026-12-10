@@ -1,3 +1,4 @@
+import { AREAS } from './areas.mjs';
 import { SITE, SERVICES, CERTS, IMG, REPAIR_TYPES } from './content.mjs';
 
 const V = Date.now().toString(36);
@@ -144,6 +145,7 @@ function footer() {
       </ul>
     </div>
   </div>
+  <div class="footer__wrap footer__areas"><p class="footer__title">Service areas</p><ul class="footer__areas-list">${AREAS.map((a) => `<li><a href="/service-areas/${a.slug}">${a.name}</a></li>`).join('')}</ul></div>
   <div class="footer__wrap"><div class="footer__bottom">
     <p>© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.</p>
     <p>Certified collision &amp; mechanical repair centre · ${SITE.city}, BC</p>

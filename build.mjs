@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, CERTS, IMG, SERVICES, svc, DETAIL_PAGES, LANDINGS, HOME_FAQS, PROCESS, blogPosts } from './src/content.mjs';
+import { AREAS, area } from './src/areas.mjs';
 import { page, pageHero, btn, icon, eyebrow, esc, faqList, faqLd, ctaBand, estimateForm, serviceCard, businessLd, serviceLd, picture, breadcrumbs } from './src/layout.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -50,7 +51,7 @@ function home() {
       <h1 class="hero__title"><span class="hero-line"><span style="--d:1">Collision Repair.</span></span> <span class="hero-line"><span style="--d:2">Done Right.</span></span> <span class="hero-line"><span style="--d:3">Every Time.</span></span></h1>
       <p class="hero__lead hero-in" style="--d:4">From accident damage to precision repairs and flawless refinishing, our experienced team is here to help get your vehicle back to its best.</p>
       <div class="btn-row hero-in" style="--d:5">${btn('/estimate', 'Get a free estimate', 'primary')}${btn(SITE.phoneHref, 'Call our team', 'ghost', 'phone')}</div>
-      <div class="hero__meta hero-in" style="--d:6"><a class="hero__rating" href="/reviews" aria-label="4.7 Google rating from 213 reviews"><strong>4.7</strong><span class="rv__stars" aria-hidden="true">${icon('star').repeat(5)}</span><span>Google rating · 213 reviews</span></a></div>
+      <div class="hero__meta hero-in" style="--d:6"><a class="hero__rating" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=A1%20Buller%20Auto%20Collision%207055%20Buller%20Ave%20Burnaby" aria-label="4.7 Google rating from 213 reviews"><strong>4.7</strong><span class="rv__stars" aria-hidden="true">${icon('star').repeat(5)}</span><span>Google rating · 213 reviews</span></a></div>
     </div>
   </div>
 </section>
@@ -311,7 +312,39 @@ function landings() {
     panels: [{ h: 'Before you visit', p: 'Call or send a request first so the team can confirm the right type of appointment and any information to bring.', list: ['Vehicle year, make, and model', 'Photos and a damage description', 'ICBC claim number when applicable', 'Warning lights or drivability concerns', 'Preferred contact method'] }, { h: 'Our only physical location', p: `A1 Buller Auto Collision is located at ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}. Service-area names describe where customers travel from; they are not additional shop addresses.` }],
     faqs: [['Do you have locations outside Burnaby?', 'No. The shop operates from one facility at 7055 Buller Ave in Burnaby. Nearby cities are service areas, not separate storefronts.'], ['Can I request an estimate before travelling to the shop?', 'Yes. Send vehicle details and photos through the form. The team can advise whether an in-person inspection is the appropriate next step.']],
     related: ['body', 'icbc', 'mech'], source: 'service-areas',
+    extraTop: `<h2 class="land__h" data-split>Cities and communities we serve</h2><ul class="chips" data-reveal>${AREAS.map((a) => `<li><a href="/service-areas/${a.slug}">${icon('pin')}${a.name}</a></li>`).join('')}</ul>`,
   });
+}
+
+
+// ============================================================ SERVICE AREAS
+function areaPages() {
+  for (const a of AREAS) {
+    const path = '/service-areas/' + a.slug;
+    const crumbs = [['/', 'Home'], ['/service-areas', 'Service Areas'], [path, a.name]];
+    const N = a.name;
+    const title = `Auto Body Shop Serving ${N}, BC | A1 Buller Auto Collision`;
+    const desc = `Collision repair, ICBC claims, dent, bumper and paint repair for ${N} drivers at A1 Buller Auto Collision, 7055 Buller Ave, Burnaby. Call ${SITE.phone}.`;
+    const faqs = [
+      [`Do you serve ${N} drivers?`, a.home ? `Yes. ${N} is where our shop is: ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}.` : `Yes. Drivers from ${N} bring their vehicles to our shop at ${SITE.street} in Burnaby for collision, ICBC, dent, paint and selected mechanical work.`],
+      [`Do you have a shop in ${N}?`, a.home ? `Our one physical shop is in ${N} at ${SITE.street}.` : `No. A1 Buller Auto Collision has one physical shop at ${SITE.street}, ${SITE.city}. ${N} is a service area, not a separate location.`],
+      [`Can I get an estimate before driving from ${N}?`, 'Yes. Send photos and vehicle details through the estimate form or call the shop. The final repair plan follows an in-person inspection, since hidden damage can only be confirmed on the vehicle.'],
+      [`Do you handle ICBC claims for ${N} drivers?`, 'We are part of the ICBC Repair Network. Bring your claim number and follow the current instructions from ICBC; our team can explain the repair steps.'],
+      [`What are your hours?`, `${SITE.hours}; ${SITE.hoursSun.toLowerCase()}. Call ${SITE.phone} to confirm a time.`],
+    ];
+    const keywords = [`auto body shop ${N}`, `collision repair ${N}`, `ICBC collision repair ${N}`, `bumper repair ${N}`, `dent repair ${N}`, `auto paint repair ${N}`, `car scratch repair ${N}`, `brake repair near ${N}`];
+    const steps = [['Send photos', `Share the damage photos and vehicle details from ${N} through the estimate form or by WhatsApp.`], ['We review', 'Our Burnaby team reviews what you sent and explains the likely next step, including whether an inspection is needed.'], ['Book a visit', `Pick a time and drive to ${SITE.street}. Bring your claim number if ICBC is involved.`], ['Repair and updates', 'We repair the vehicle and keep you updated until it is ready for pickup.']];
+    const hero = pageHero({ crumbs, eyebrow: `Serving ${N}, BC`, h1: `Auto Body Shop Serving ${N}, BC`, lead: `Collision repair, ICBC claims, dent, bumper and paint repair for ${N} drivers — completed at our Burnaby shop, ${SITE.street}.`, badges: ['ICBC Repair Network', 'Free estimates', 'One Burnaby shop'], img: { src: IMG.collision, alt: `Collision repair for ${N} drivers at the Burnaby shop`, w: 1200, h: 800 } });
+    const services = `<section class="section section--tight"><div class="container">${head({ tag: `Services for ${N}`, title: `Collision and mechanical services for ${N} drivers.`, text: `${a.intro}` })}<div class="svc-more">${SERVICES.map((s, i) => serviceCard({ ...s, name: `${s.name} for ${N}` }, i % 4)).join('')}</div></div></section>`;
+    const reach = block({ tag: a.home ? 'Find us' : `From ${N} to Burnaby`, title: a.home ? 'Right here in Burnaby.' : `One shop, easy to reach from ${N}.`, paras: [a.route, `A1 Buller Auto Collision has one physical location at ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}. We list ${N} as a service area because drivers from there regularly travel to us — not because we have a shop there.`], list: ['Collision, ICBC, dent, bumper and paint repair', 'Aluminum and EV-capable repair', 'Brakes, tires, alignment and diagnostics', 'Free estimate from photos'], img: IMG.bay, alt: `Repair bay at the Burnaby shop serving ${N}`, cta: `${btn('/estimate', 'Get a free estimate', 'primary')}${btn(SITE.map, 'Get directions', 'ghost', 'arrowUR')}` });
+    const steps_ = `<section class="section section--tight"><div class="container">${head({ tag: 'How it works', title: `Getting your ${N} vehicle repaired.` })}<div class="land__why">${steps.map(([t, d], i) => `<article class="card" data-reveal style="--i:${i % 2}"><span class="card__n">0${i + 1}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
+    const kw = `<section class="section section--tight"><div class="container">${head({ tag: 'Search terms', title: `What ${N} drivers look for.`, text: `This page is for ${N} drivers searching for a local auto body shop, collision repair, ICBC repair and related services.` })}<ul class="chips" data-reveal>${keywords.map((k) => `<li>${icon('check')}${esc(k)}</li>`).join('')}</ul></div></section>`;
+    const hoods = `<section class="section section--tight"><div class="container">${head({ tag: 'Neighbourhoods', title: `${N} areas our customers come from.` , text: 'Drivers from these neighbourhoods and nearby areas contact the Burnaby shop.' })}<ul class="chips" data-reveal>${a.hoods.map((h) => `<li>${icon('pin')}${esc(h)}</li>`).join('')}</ul></div></section>`;
+    const near = `<section class="section section--tight"><div class="container">${head({ tag: 'Nearby', title: `Other places we serve near ${N}.` })}<div class="svc-more svc-more--3">${a.near.map((n, i) => { const x = area(n); return `<a class="svc-mini" href="/service-areas/${x.slug}" data-reveal style="--i:${i}"><span class="svc-mini__ic">${icon('pin')}</span><span class="svc-mini__t">${x.name}, BC</span><span class="svc-mini__d">Auto body and collision repair for ${x.name} drivers.</span><span class="svc-mini__go">${icon('arrowUR')}</span></a>`; }).join('')}</div></div></section>`;
+    const form = `<section class="section section--dark section--tight"><div class="container land__grid"><div class="land__main"><h2 class="land__h" data-split>Plan your visit from ${N}</h2><p data-reveal>Tell us the vehicle, the damage and where you are coming from. Attach photos and we will reply with the next step.</p><div class="panel" data-reveal><h3>What to include</h3>${li(['Vehicle year, make and model', 'Wide and close photos of the damage', 'ICBC claim number, if you have one', 'Warning lights or drivability concerns', `Where you are coming from (${N})`])}</div><div class="panel" data-reveal><h3>Prefer to talk?</h3><p>Call <a href="${SITE.phoneHref}">${SITE.phone}</a> or visit ${SITE.street}, ${SITE.city}. ${SITE.hours}; ${SITE.hoursSun.toLowerCase()}.</p></div></div><aside class="land__form" data-reveal><div class="formcard">${estimateForm({ id: 'af', title: `Request an estimate from ${N}`, sub: 'Attach a few photos of the damage.', msgLabel: 'Vehicle and damage details', full: true, button: 'Send photos for an estimate', source: 'service-areas-' + a.slug })}</div></aside></div></section>`;
+    const body = `${hero}${services}${reach}${steps_}${kw}${hoods}${faqBlock(faqs, 'areafaq', { title: `${N} auto body questions`, text: 'Straight answers from our Burnaby team.' })}${near}${form}${ctaBand({ title: `Need an auto body shop near ${N}?`, text: `Call ${SITE.phone} or request a free estimate.` })}`;
+    write(path, page({ path, title, desc, body, crumbs, ld: [businessLd(), faqLd(faqs)] }), { priority: '0.7' });
+  }
 }
 
 // ====================================================== MECHANICAL SERVICES
@@ -493,7 +526,7 @@ function notFound() {
 }
 
 // ================================================================== BUILD
-home(); servicesHub(); detailPages(); landings(); mechanical(); about(); certifications(); faqPage(); contact(); blog(); reviewsPage(); privacy(); notFound();
+home(); servicesHub(); detailPages(); landings(); areaPages(); mechanical(); about(); certifications(); faqPage(); contact(); blog(); reviewsPage(); privacy(); notFound();
 
 const today = new Date().toISOString().slice(0, 10);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map((w) => `  <url><loc>${SITE.url}${w.path === '/' ? '/' : w.path}</loc><lastmod>${today}</lastmod><priority>${w.priority}</priority></url>`).join('\n')}\n</urlset>\n`, { sitemap: false });
