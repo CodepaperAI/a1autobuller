@@ -530,6 +530,7 @@ home(); servicesHub(); detailPages(); landings(); areaPages(); mechanical(); abo
 
 const today = new Date().toISOString().slice(0, 10);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map((w) => `  <url><loc>${SITE.url}${w.path === '/' ? '/' : w.path}</loc><lastmod>${today}</lastmod><priority>${w.priority}</priority></url>`).join('\n')}\n</urlset>\n`, { sitemap: false });
+write('/google79648dbb36dfda3d.html', 'google-site-verification: google79648dbb36dfda3d.html', { sitemap: false });
 write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, { sitemap: false });
 write('/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e0f11"/><text x="32" y="43" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#f4f5f6">A<tspan fill="#2f6bff">1</tspan></text></svg>`, { sitemap: false });
 console.log(`Built ${written.length} pages → public/`);
