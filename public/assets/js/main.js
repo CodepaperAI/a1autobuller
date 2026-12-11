@@ -214,7 +214,19 @@
 
       form.classList.add('is-loading'); label.textContent = 'Sending…';
       try {
-        const attachments = await Promise.all(files.map(async (f) => ({ filename: f.name, type: f.type, content: await toB64(f) })));
+        const shrink = async (f) => {
+          if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return { filename: f.name, type: f.type, content: await toB64(f) };
+          try {
+            const bmp = await createImageBitmap(f); const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+            const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+            c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+            const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.8));
+            if (blob && blob.size < f.size) return { filename: f.name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', content: await toB64(blob) };
+          } catch (e) { /* fall back to the original file */ }
+          return { filename: f.name, type: f.type, content: await toB64(f) };
+        };
+        const attachments = await Promise.all(files.map(shrink));
+        if (attachments.reduce((n, a) => n + a.content.length, 0) > 3.2e6) throw new Error('Those photos are too large to send online. Please attach fewer or smaller photos, or message us on WhatsApp.');
         const details = [['Vehicle', [val('year'), val('make'), val('model')].filter(Boolean).join(' ')], ['Repair type', val('repair')]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
         const res = await fetch(ENDPOINT, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
