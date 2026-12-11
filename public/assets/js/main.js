@@ -254,3 +254,28 @@
     label.dataset.orig = label.textContent;
   });
 })();
+
+/* Sticky columns: in each form + content grid, the shorter column stays put while the taller one scrolls.
+   A column taller than the viewport sticks by its bottom edge so all of it can be reached. */
+(() => {
+  const grids = [...document.querySelectorAll('.land__grid')];
+  if (!grids.length) return;
+  const mq = window.matchMedia('(min-width:961px)');
+  const headH = () => (document.querySelector('.site-header')?.offsetHeight || 76);
+  const place = () => {
+    grids.forEach((g) => {
+      const cols = [g.querySelector('.land__main'), g.querySelector('.land__form')].filter(Boolean);
+      cols.forEach((c) => { c.style.position = ''; c.style.top = ''; c.style.alignSelf = ''; });
+      if (!mq.matches || cols.length < 2) return;
+      const [a, b] = cols; const short = a.offsetHeight <= b.offsetHeight ? a : b; const tall = short === a ? b : a;
+      if (tall.offsetHeight - short.offsetHeight < 40) return;
+      const top = headH() + 24, vh = window.innerHeight, h = short.offsetHeight;
+      short.style.position = 'sticky'; short.style.alignSelf = 'start';
+      short.style.top = (h + top + 24 <= vh ? top : Math.min(top, vh - h - 24)) + 'px';
+    });
+  };
+  let t; const queue = () => { clearTimeout(t); t = setTimeout(place, 80); };
+  addEventListener('load', place); addEventListener('resize', queue); mq.addEventListener?.('change', place);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(queue); grids.forEach((g) => g.querySelectorAll('.land__main,.land__form').forEach((c) => ro.observe(c))); }
+  place();
+})();

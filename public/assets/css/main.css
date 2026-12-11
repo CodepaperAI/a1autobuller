@@ -464,7 +464,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .panel>p{color:var(--muted)}
 .panel .ticks{margin-top:16px}
 .panel--light{background:#fff}
-.land__form{position:sticky;top:100px}
+.land__form{position:static}
 .formcard{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:clamp(22px,3vw,34px)}
 @media(max-width:960px){.land__grid{grid-template-columns:1fr}.land__form{position:static;order:-1}.land__why{grid-template-columns:1fr}}
 @media(min-width:961px){.land__grid:has(.land__form){}}
