@@ -77,6 +77,7 @@ function header(path) {
             </div>
           </div>
         </li>
+        <li>${link('/inspections', 'Inspections')}</li>
         <li>${link('/about', 'About')}</li>
         <li>${link('/certifications', 'Certifications')}</li>
         <li>${link('/reviews', 'Reviews')}</li>
@@ -95,6 +96,7 @@ function header(path) {
       <ul class="mobile-menu__list">
         <li><a href="/">Home</a></li>
         <li><a href="/services">All services</a></li>
+        <li><a href="/inspections">Vehicle inspections</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/certifications">Certifications</a></li>
         <li><a href="/reviews">Reviews</a></li>
@@ -133,7 +135,7 @@ function footer() {
     </div>
     <div>
       <p class="footer__title">Company</p>
-      <ul class="footer__links">${links([['/about', 'About us'], ['/certifications', 'Certifications'], ['/reviews', 'Google reviews'], ['/icbc-claims', 'ICBC claims'], ['/service-areas', 'Service areas'], ['/faq', 'FAQs'], ['/blog', 'Repair guides'], ['/estimate', 'Request an estimate'], ['/contact', 'Contact us'], ['/privacy', 'Privacy policy']])}</ul>
+      <ul class="footer__links">${links([['/about', 'About us'], ['/inspections', 'Vehicle inspections'], ['/certifications', 'Certifications'], ['/reviews', 'Google reviews'], ['/icbc-claims', 'ICBC claims'], ['/service-areas', 'Service areas'], ['/faq', 'FAQs'], ['/blog', 'Repair guides'], ['/estimate', 'Request an estimate'], ['/contact', 'Contact us'], ['/privacy', 'Privacy policy']])}</ul>
     </div>
     <div class="footer__contact">
       <p class="footer__title">Visit or call</p>

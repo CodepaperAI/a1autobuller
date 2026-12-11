@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, CERTS, IMG, SERVICES, svc, DETAIL_PAGES, LANDINGS, HOME_FAQS, PROCESS, blogPosts } from './src/content.mjs';
 import { AREAS, area } from './src/areas.mjs';
+import { INSPECTIONS, inspection, FACILITY, CONFIRM } from './src/inspections.mjs';
 import { page, pageHero, btn, icon, eyebrow, esc, faqList, faqLd, ctaBand, estimateForm, serviceCard, businessLd, serviceLd, picture, breadcrumbs } from './src/layout.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -164,6 +165,16 @@ function home() {
       <ul>${[['doc', 'ICBC claim number'], ['car', 'Vehicle registration details'], ['eye', 'Incident and damage photos'], ['mail', 'Any ICBC instructions or letters'], ['gauge', 'Notes on warning lights or driving changes']].map(([ic, t]) => `<li>${icon(ic)}<span>${t}</span></li>`).join('')}</ul>
     </div>
     <p class="fine">Claim requirements can vary and change. Follow the current instructions from ICBC; the shop cannot promise claim approval or coverage.</p>
+  </div>
+</section>
+
+<section class="section section--tight recog-home">
+  <div class="container">
+    ${head({ tag: 'Recognised and designated', title: 'Inspection facility and I-CAR Gold Class – Aluminum.', text: 'Two credentials, one Burnaby shop: a BC Designated Inspection Facility and a collision shop listed by I-CAR as Gold Class – Aluminum.' })}
+    <div class="recog-home__grid">
+      <a class="recog-home__card" href="/inspections" data-reveal><img src="/assets/images/dif-sign-hd.webp" alt="BC Designated Inspection Facility sign, Facility S20167" width="1734" height="592" loading="lazy" decoding="async"><span class="recog-home__t">BC Designated Inspection Facility S20167</span><span class="recog-home__d">Commercial vehicle inspections and repairs at one shop.</span><span class="recog-home__go">See inspections ${icon('arrow')}</span></a>
+      <a class="recog-home__card" href="/certifications" data-reveal><span class="recog__badge"><span>I-CAR</span><small>Gold Class</small></span><span class="recog-home__t">I-CAR Gold Class – Aluminum</span><span class="recog-home__d">Listed on I-CAR’s “Aluminum and Gold Class shops near you” locator for Burnaby, at 7055 Buller Ave.</span><ul class="recog-home__list"><li>I-CAR is the collision-repair industry’s training and education body</li><li>Recognition is based on role-relevant training across the shop</li><li>Aluminum repair capability for aluminum-bodied and EV vehicles</li><li>Repairs follow documented, vehicle-specific procedures</li></ul><span class="recog-home__go">View certifications ${icon('arrow')}</span></a>
+    </div>
   </div>
 </section>
 
@@ -347,6 +358,42 @@ function areaPages() {
   }
 }
 
+
+// ================================================================ INSPECTIONS
+const DIF_IMG = '/assets/images/dif-sign-hd.webp';
+const DIF_ALT = 'BC Designated Inspection Facility sign from Commercial Vehicle Safety and Enforcement at A1 Buller Auto Collision, Facility S20167';
+function inspectionForm(id, title, source) {
+  return `<section class="section section--dark section--tight"><div class="container land__grid"><div class="land__main"><h2 class="land__h" data-split>Book an inspection</h2><p data-reveal>Tell us the vehicle type, plate and what you need. We will confirm the inspection and what to bring.</p><div class="panel" data-reveal><h3>Prefer to talk?</h3><p>Call <a href="${SITE.phoneHref}">${SITE.phone}</a> or visit ${SITE.street}, ${SITE.city}. ${SITE.hours}; ${SITE.hoursSun.toLowerCase()}.</p></div></div><aside class="land__form" data-reveal><div class="formcard">${estimateForm({ id, title, sub: 'We will reply with the next step.', msgLabel: 'Vehicle type, plate and inspection needed', full: true, button: 'Send inspection request', source })}</div></aside></div></section>`;
+}
+function inspectionPages() {
+  const hubCrumbs = [['/', 'Home'], ['/inspections', 'Vehicle Inspections']];
+  const cards = (list) => list.map((x, i) => `<a class="svc-mini" href="/inspections/${x.slug}" data-reveal style="--i:${i % 3}"><span class="svc-mini__ic">${icon('shield')}</span><span class="svc-mini__t">${x.name}</span><span class="svc-mini__d">${x.short}</span><span class="svc-mini__go">${icon('arrowUR')}</span></a>`).join('');
+  const hubFaqs = [['Is A1 Buller a Designated Inspection Facility?', `Yes. A1 Buller Auto Collision is a BC Designated Inspection Facility under Commercial Vehicle Safety and Enforcement. Our facility number is ${FACILITY}.`], ['Which vehicles can you inspect?', 'Commercial trucks, vans, trailers and other work vehicles, subject to size and access. Call with your vehicle details to confirm.'], ['Can you repair defects found in an inspection?', 'Yes. We handle mechanical, collision, paint and frame repair at the same Burnaby facility.'], ['Do I need an appointment?', `Please call ${SITE.phone} or send your details first so the team can confirm a time and what to bring.`], [CONFIRM.split(',')[0] + '?', CONFIRM]].slice(0, 4);
+  const hubBody = `${pageHero({ crumbs: hubCrumbs, eyebrow: 'BC Designated Inspection Facility', h1: 'Designated Inspection Facility in Burnaby, BC', lead: `A1 Buller Auto Collision is a BC Designated Inspection Facility (Facility ${FACILITY}) authorised under Commercial Vehicle Safety and Enforcement, with collision and mechanical repair under the same roof.`, badges: [`Facility ${FACILITY}`, 'CVSE designated', 'Repairs on site'], img: { src: DIF_IMG, alt: DIF_ALT, w: 1734, h: 592 } })}
+<section class="section section--tight"><div class="container">${head({ tag: 'Our inspection services', title: 'Vehicle inspections at one Burnaby facility.', text: 'Choose the inspection that fits your vehicle. If you are not sure, call and we will point you to the right one.' })}<div class="svc-more svc-more--3">${cards(INSPECTIONS)}</div></div></section>
+${block({ tag: 'Designated facility', title: 'What “Designated Inspection Facility” means.', paras: ['A Designated Inspection Facility is a shop authorised by Commercial Vehicle Safety and Enforcement (CVSE) to carry out vehicle safety inspections. The sign at our door shows our facility number, ' + FACILITY + '.', 'Because we also repair collision damage and mechanical issues, any defect found can be fixed at the same shop — no moving the vehicle between facilities.', CONFIRM], list: ['Designated by CVSE', 'Collision and mechanical repair on site', 'ICBC Repair Network facility', 'Clear explanation of every finding'], img: IMG.bay, alt: 'Repair bay at the A1 Buller Auto Collision inspection facility', cta: `${btn('/estimate', 'Book an inspection', 'primary')}${btn(SITE.phoneHref, 'Call ' + SITE.phone, 'ghost', 'phone')}` })}
+<section class="section section--tight"><div class="container">${head({ tag: 'How it works', title: 'From booking to back on the road.' })}<div class="land__why">${[['Call or send details', 'Share the vehicle type, plate and what you need inspected.'], ['We confirm what applies', 'Our team explains the inspection and what to bring.'], ['Inspection and report', 'We inspect the vehicle and explain anything that needs attention.'], ['Repairs if needed', 'Defects can be repaired at the same facility and rechecked.']].map(([t, d], i) => `<article class="card" data-reveal style="--i:${i % 2}"><span class="card__n">0${i + 1}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>
+${faqBlock(hubFaqs, 'inspfaq', { title: 'Inspection questions', text: 'Straight answers from our Burnaby team.' })}
+${inspectionForm('if', 'Request an inspection', 'inspections')}
+${ctaBand({ title: 'Need a vehicle inspection in Burnaby?', text: `Call ${SITE.phone} or send your vehicle details.` })}`;
+  write('/inspections', page({ path: '/inspections', title: 'Designated Inspection Facility Burnaby | Commercial Vehicle Inspections | A1 Buller', desc: `A1 Buller Auto Collision is a BC Designated Inspection Facility (S${FACILITY.slice(1)}) in Burnaby. Commercial vehicle, truck, trailer and fleet inspections plus repairs.`, body: hubBody, crumbs: hubCrumbs, ld: [businessLd(), faqLd(hubFaqs)] }), { priority: '0.9' });
+
+  for (const x of INSPECTIONS) {
+    const path = '/inspections/' + x.slug;
+    const crumbs = [['/', 'Home'], ['/inspections', 'Vehicle Inspections'], [path, x.name]];
+    const faqs = [...x.faqs, ['Where is the shop and when is it open?', `We are at ${SITE.street}, ${SITE.city}, ${SITE.region}. ${SITE.hours}; ${SITE.hoursSun.toLowerCase()}.`]];
+    const body = `${pageHero({ crumbs, eyebrow: 'BC Designated Inspection Facility', h1: x.h1, lead: x.lead, badges: [`Facility ${FACILITY}`, 'Repairs on site', 'Burnaby, BC'], img: { src: DIF_IMG, alt: DIF_ALT, w: 1734, h: 592 } })}
+${block({ tag: x.name, title: x.short.replace(/\.$/, '') + '.', paras: x.paras, list: x.who, img: IMG.bay, alt: x.name + ' at A1 Buller Auto Collision, Burnaby', cta: `${btn('/estimate', 'Book an inspection', 'primary')}${btn(SITE.phoneHref, 'Call ' + SITE.phone, 'ghost', 'phone')}` })}
+<section class="section section--tight"><div class="container">${head({ tag: 'What is checked', title: `What a ${x.name.toLowerCase()} can cover.`, text: 'The exact items depend on the vehicle and the inspection standard that applies.' })}<ul class="chips" data-reveal>${x.checks.map((c) => `<li>${icon('check')}${esc(c)}</li>`).join('')}</ul></div></section>
+<section class="section section--tight"><div class="container">${head({ tag: 'Before you come', title: 'How to prepare.' })}${li(x.prep)}<div class="note" data-reveal><h3>Check what applies to you</h3><p>${CONFIRM}</p></div></div></section>
+${faqBlock(faqs, 'inspfaq', { title: `${x.name} questions`, text: 'Straight answers from our Burnaby team.' })}
+<section class="section section--tight"><div class="container">${head({ tag: 'Related', title: 'Other inspection services.' })}<div class="svc-more svc-more--3">${cards(x.near.map(inspection))}</div></div></section>
+${inspectionForm('if' + x.slug.length, 'Request: ' + x.name, 'inspections-' + x.slug)}
+${ctaBand({ title: 'Ready to book your inspection?', text: `Call ${SITE.phone} or send your vehicle details.` })}`;
+    write(path, page({ path, title: `${x.name} Burnaby, BC | A1 Buller Auto Collision`, desc: `${x.short} Designated Inspection Facility ${FACILITY} at 7055 Buller Ave, Burnaby. Call ${SITE.phone}.`, body, crumbs, ld: [businessLd(), faqLd(faqs)] }), { priority: '0.7' });
+  }
+}
+
 // ====================================================== MECHANICAL SERVICES
 function mechanical() {
   const mech = [
@@ -397,7 +444,9 @@ function certifications() {
   const body = `${pageHero({ crumbs, eyebrow: 'Credentials', h1: 'Credentials that protect your car.', lead: 'Certifications dictate the procedures, tooling and parts a shop is expected to use. Here is what each of ours means for your vehicle.', img: { src: IMG.advisor, alt: 'Service advisor and customer inspecting a vehicle — illustrative photo', w: 1200, h: 804 } })}
 <section class="section section--tight"><div class="container">
   <div class="cert-grid">${CERTS.map((c, i) => `<article class="cert" data-reveal style="--i:${i % 4}"><span class="cert__ic">${icon('shield')}</span><h3>${c.name}</h3><p>${c.text}</p></article>`).join('')}</div>
-  <div class="note" data-reveal><h3>What our repair credentials mean</h3><p>Training, tooling, documentation, and vehicle-specific procedures all contribute to a complete repair plan. Ask our team which credentials and procedures apply to your vehicle and the work it needs.</p></div>
+<div class="recog" data-reveal><div class="recog__badge"><span>I-CAR</span><small>Gold Class</small></div><div class="recog__body"><p class="recog__k">Listed on I-CAR’s shop locator</p><h3>Gold Class – Aluminum</h3><p>A1 Buller Auto Collision appears in I-CAR’s “Aluminum and Gold Class shops near you” search for Burnaby, listed as <strong>Gold Class – Aluminum</strong>, at 7055 Buller Ave, Burnaby, BC V5J 4S1.</p><p>I-CAR is the collision-repair industry’s training and education body. Recognition levels are based on role-relevant training completed across the shop.</p><div class="btn-row">${btn('https://www.i-car.com/', 'Visit I-CAR', 'ghost', 'arrowUR', ' target="_blank" rel="noopener"')}</div></div></div>
+  <div class="recog recog--dif" data-reveal><div class="recog__img"><img src="${DIF_IMG}" alt="${DIF_ALT}" width="1734" height="592" loading="lazy" decoding="async"></div><div class="recog__body"><p class="recog__k">Commercial Vehicle Safety and Enforcement</p><h3>BC Designated Inspection Facility S20167</h3><p>Our facility is a BC Designated Inspection Facility, so vehicle safety inspections and the repairs that follow can be done at one Burnaby shop.</p><div class="btn-row">${btn('/inspections', 'See inspection services', 'primary')}</div></div></div>
+    <div class="note" data-reveal><h3>What our repair credentials mean</h3><p>Training, tooling, documentation, and vehicle-specific procedures all contribute to a complete repair plan. Ask our team which credentials and procedures apply to your vehicle and the work it needs.</p></div>
 </div></section>
 ${block({ tag: 'Why it matters', title: 'Credentials shape how your vehicle is repaired.', paras: ['Modern vehicles combine high-strength steel, aluminum and driver-assistance sensors, each with its own repair procedures. Training and manufacturer-approved methods help a shop follow them.', 'Every repair still depends on your vehicle, the damage and the procedures that apply — so ask the team how they relate to your job.'], list: ['Documented, vehicle-specific procedures', 'Training that is kept current', 'Parts and methods suited to the vehicle'], img: IMG.frame, alt: 'Vehicle body on a frame bench in a repair workshop', cta: btn('/estimate', 'Ask about your vehicle', 'primary') })}
 ${faqBlock([['What is I-CAR Gold Class?', 'An industry training recognition focused on keeping role-relevant collision repair knowledge current across the shop.'], ['What is the ICBC Repair Network?', 'A network of repair shops that handle eligible ICBC claim repairs under current ICBC requirements.'], ['Do manufacturer certifications matter?', 'They indicate approved procedures and parts for specific makes. Ask your manufacturer or dealer how repair choices relate to your warranty.'], ['Can you repair aluminum-bodied vehicles?', 'Yes. The shop has an isolated aluminum bay with dedicated tooling.'], ...GENERIC_FAQS], 'certf', { title: 'Credential questions', text: 'What our certifications mean for you.' })}${ctaBand()}`;
@@ -526,7 +575,7 @@ function notFound() {
 }
 
 // ================================================================== BUILD
-home(); servicesHub(); detailPages(); landings(); areaPages(); mechanical(); about(); certifications(); faqPage(); contact(); blog(); reviewsPage(); privacy(); notFound();
+home(); servicesHub(); detailPages(); landings(); areaPages(); inspectionPages(); mechanical(); about(); certifications(); faqPage(); contact(); blog(); reviewsPage(); privacy(); notFound();
 
 const today = new Date().toISOString().slice(0, 10);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map((w) => `  <url><loc>${SITE.url}${w.path === '/' ? '/' : w.path}</loc><lastmod>${today}</lastmod><priority>${w.priority}</priority></url>`).join('\n')}\n</urlset>\n`, { sitemap: false });

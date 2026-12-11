@@ -32,7 +32,8 @@ export const SITE = {
 
 export const CERTS = [
   { id: 'icbc', name: 'ICBC Repair Network', short: 'ICBC', text: 'Repair-network participation that supports eligible claim handling, estimating, documentation, and repairs under current ICBC requirements.' },
-  { id: 'icar', name: 'I-CAR Gold Class', short: 'I-CAR', text: 'An industry training recognition focused on maintaining role-relevant collision repair knowledge across the shop.' },
+  { id: 'icar', name: 'I-CAR Gold Class – Aluminum', short: 'I-CAR', text: 'Listed on I-CAR’s “Aluminum and Gold Class shops near you” locator. I-CAR is the industry’s collision-repair training body; Gold Class recognises role-relevant training across the shop.' },
+  { id: 'dif', name: 'BC Designated Inspection Facility', short: 'DIF S20167', text: 'Authorised under Commercial Vehicle Safety and Enforcement (CVSE) to carry out vehicle safety inspections. Facility number S20167.' },
   { id: 'toyota', name: 'Toyota Certified Collision', short: 'Toyota', text: 'Approved procedures, OEM parts, and factory-standard repairs for Toyota and Lexus vehicles.' },
   { id: 'kia', name: 'Kia Certified Collision', short: 'Kia', text: 'Manufacturer-approved structural and refinishing work that protects your Kia warranty.' },
   { id: 'hyundai', name: 'Hyundai Certified Collision', short: 'Hyundai', text: 'OEM repair protocols and genuine parts for Hyundai and Genesis models.' },
