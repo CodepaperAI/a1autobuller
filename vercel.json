@@ -3,7 +3,6 @@
   "installCommand": "",
   "buildCommand": "node build.mjs",
   "outputDirectory": "public",
-  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     { "source": "/checkout", "destination": "/estimate", "permanent": true },

@@ -4,7 +4,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const PUB = fileURLToPath(new URL('../public', import.meta.url));
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-const pages = walk(PUB).filter((f) => f.endsWith('.html'));
+const pages = walk(PUB).filter((f) => f.endsWith('.html') && !/google[0-9a-f]+\.html$/.test(f));
 const exists = (p) => { const f = join(PUB, decodeURIComponent(p.split('#')[0].split('?')[0])); return existsSync(f) && (statSync(f).isFile() || existsSync(join(f, 'index.html'))); };
 const REDIR = new Set(['/checkout']);
 let problems = 0; const titles = new Map(), descs = new Map(); let links = 0;
